@@ -116,8 +116,8 @@ repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 160px);
 <section class="stmt"><div class="wrap"><p class="lbl" style="margin-bottom:24px">CONCEPT</p><p id="stmt">安全・安心・格安・スピーディー。引っ越しは、人生のワンシーン。梱包資材も布団袋も無料でご用意し、床も壁もしっかり養生してから運びます。</p></div></section>
 <style>
 .shot{position:relative;height:clamp(380px,62vw,760px);overflow:hidden}
-.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.6);transition:filter 2s}
-.shot.in img{filter:grayscale(.15) brightness(.85)}
+.shot img,.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.6);transition:filter 2s}
+.shot.in img,.shot.in video{filter:grayscale(.15) brightness(.85)}
 .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg),transparent 55%)}
 .shot p{position:absolute;z-index:2;left:max(5vw,18px);bottom:clamp(24px,4vw,60px);font-family:var(--jp);font-weight:900;font-size:clamp(24px,3.4vw,46px);line-height:1.4}
 .svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
@@ -132,7 +132,7 @@ repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 160px);
 .staff h3{font-family:var(--jp);font-weight:900;font-size:clamp(24px,3vw,40px);line-height:1.5}
 @media(max-width:820px){.svc,.staff{grid-template-columns:1fr}}
 </style>
-<section class="shot" data-r><img src="/img/work.jpg" alt="トラックの前でマットレスを運ぶスタッフ" loading="lazy"><p>大きな家具も、<br>ふたりで息を合わせて。</p></section>
+<section class="shot" data-r><video id="shotv" muted loop playsinline preload="metadata" poster="/img/load.jpg" aria-label="トラックから荷物を積み込むスタッフの映像"><source src="/img/clip-a.mp4" type="video/mp4"></video><p>大きな家具も、<br>ふたりで息を合わせて。</p></section>
 <section class="flow" id="service"><div class="wrap"><h2>SERVICE</h2><div class="svc" id="svc"></div><div class="ops" id="ops"></div>
 <div class="staff"><img src="/img/staff.jpg" alt="トランスポーター福岡のトラックの前に立つスタッフ" loading="lazy" data-r><div data-r style="--d:.15s"><p class="lbl">CREW</p><h3>この青いトラックが、<br>あなたの街に伺います。</h3><p style="margin-top:14px;color:#c3cbe0">幌付きの軽トラックで小回りよく。住宅街の細い道も、雨の日の荷物も安心してお任せください。</p></div></div>
 </div></section>
@@ -277,9 +277,10 @@ const onS=()=>{tick=false;const vh=innerHeight;
  r=sm.getBoundingClientRect();const n=Math.round(cl((vh*.8-r.top)/(r.height+vh*.3),0,1)*ss.length);if(n!==lit){ss.forEach((s,i)=>s.classList.toggle('on',i<n));lit=n}
  r=tlw.getBoundingClientRect();$('#tlLine').style.transform=`scaleY(${cl((vh*.6-r.top)/r.height,0,1)})`;};
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onS)}},{passive:true});addEventListener('resize',onS);onS();
+const sv=document.getElementById('shotv');if(sv&&!matchMedia('(prefers-reduced-motion:reduce)').matches){new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const p=sv.play();p&&p.catch(()=>{})}else sv.pause()}),{threshold:.2}).observe(sv)}
 const spot=$('#spot');$('#top').addEventListener('pointermove',e=>{spot.style.setProperty('--x',e.clientX+'px');spot.style.setProperty('--y',e.clientY+'px')});
 }
 </script>
-<style>img{height:auto}.line-btn{background:#06C755!important;color:#fff!important;border-color:#06C755!important}.line-btn::before{background:#04A647!important}.line-btn:hover{color:#fff!important}.dsw{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:flex;align-items:center;gap:2px;padding:5px 5px 5px 12px;background:#0A1A3F;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;box-shadow:0 10px 30px rgba(10,26,63,.4);font:700 11px/1 system-ui,-apple-system,sans-serif}.dsw span{letter-spacing:.14em;margin-right:4px;opacity:.75}.dsw a{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:#fff;text-decoration:none;font-size:14px;transition:background .2s,transform .2s}.dsw a:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}.dsw a.on{background:#fff;color:#0A1A3F}.dsw a:focus-visible{outline:2px solid #9DBBFF;outline-offset:2px}@media(max-width:560px){.dsw{right:6px;bottom:6px;padding:3px}.dsw span{display:none}.dsw a{width:34px;height:34px;font-size:13px}.has-bar .dsw{bottom:66px}}</style><nav class="dsw" aria-label="デザイン切り替え"><span>DESIGN</span><a href="/1/" title="デザイン1 NIGHT RUN" class=on aria-current=page>1</a><a href="/2/" title="デザイン2 GRID">2</a><a href="/3/" title="デザイン3 TOY TOWN">3</a><a href="/4/" title="デザイン4 HAKATA">4</a><a href="/5/" title="デザイン5 FRAGILE">5</a><a href="/6/" title="デザイン6 HOTLINE">6</a><a href="/7/" title="デザイン7 AIRY">7</a><a href="/8/" title="デザイン8 PORTAL">8</a></nav>
+<style>img{height:auto}.line-btn{background:#06C755!important;color:#fff!important;border-color:#06C755!important}.line-btn::before{background:#04A647!important}.line-btn:hover{color:#fff!important}.dsw{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:flex;align-items:center;gap:2px;padding:5px 5px 5px 12px;background:#0A1A3F;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;box-shadow:0 10px 30px rgba(10,26,63,.4);font:700 11px/1 system-ui,-apple-system,sans-serif}.dsw span{letter-spacing:.14em;margin-right:4px;opacity:.75}.dsw a{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:#fff;text-decoration:none;font-size:14px;transition:background .2s,transform .2s}.dsw a:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}.dsw a.on{background:#fff;color:#0A1A3F}.dsw a:focus-visible{outline:2px solid #9DBBFF;outline-offset:2px}@media(max-width:560px){.dsw{right:6px;bottom:6px;padding:3px}.dsw span{display:none}.dsw a{width:34px;height:34px;font-size:13px}.has-bar .dsw{bottom:66px}}</style><nav class="dsw" aria-label="デザイン切り替え"><span>DESIGN</span><a href="/1/" title="デザイン1 NIGHT RUN" class=on aria-current=page>1</a><a href="/2/" title="デザイン2 AIRY">2</a><a href="/3/" title="デザイン3 AIRY x NIGHT RUN">3</a></nav>
 </body>
 </html>
